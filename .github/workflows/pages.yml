@@ -1,0 +1,40 @@
+name: Publish Player Card
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore and verify the four public files
+        run: |
+          mkdir site
+          python3 - <<'PY'
+          from pathlib import Path
+          from base64 import b64decode
+          for entry in Path('card-assets.txt').read_text().strip().split('\n\n'):
+              name, body = entry.split('\n', 1)
+              if name not in ('index.html','player.html','clip.mp4','thumbnail.jpg'):
+                  raise ValueError(name)
+              (Path('site') / name).write_bytes(b64decode(body))
+          PY
+          cd site
+          sha256sum -c <<'HASH'
+          9e6c1e7ad91d8b3b5f0fd230b1ca790dc3adfe7f35b232a26744258c58e4279b  clip.mp4
+          11bbc635732354c77039cc6440854e33f74f80f581079d20c31802f8fe2c211b  index.html
+          5033854838db45dfd009cd0c3b5788a8a185db6b4b37af763b4b7e4c3349820a  player.html
+          7f9b81c8f16c978960c2498686a8bf681f27f1f28c9fb289ddc6b83865890083  thumbnail.jpg
+          HASH
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
