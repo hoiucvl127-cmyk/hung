@@ -34,6 +34,24 @@ jobs:
           5033854838db45dfd009cd0c3b5788a8a185db6b4b37af763b4b7e4c3349820a  player.html
           7f9b81c8f16c978960c2498686a8bf681f27f1f28c9fb289ddc6b83865890083  thumbnail.jpg
           HASH
+          python3 - <<'PY'
+          from pathlib import Path
+          page = Path('player.html')
+          html = page.read_text()
+          style = """
+          :root {--bar:clamp(40px,14vh,54px)}
+          body {display:grid;grid-template-rows:minmax(0,1fr) var(--bar);height:100vh}
+          video {height:100%;min-height:0;width:100%}
+          button {bottom:var(--bar)}
+          .open {position:static;display:flex;align-items:center;justify-content:space-between;
+                 font:600 clamp(12px,4vw,16px) system-ui;padding:0 5%;text-decoration:none;
+                 background:#102238;color:white;border-top:1px solid #34526e}
+          .open span {color:#83cfff;font-size:.9em}
+          .open:hover,.open:focus-visible {background:#184269}
+          """
+          link = '<a class="open" href="https://hoiucvl127-cmyk.github.io/hung/clip.mp4" target="_blank" rel="noopener noreferrer">Mở video trực tiếp <span>MP4 · 00:13 ↗</span></a>'
+          page.write_text(html.replace('</style>', style + '</style>').replace('</body>', link + '</body>'))
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
