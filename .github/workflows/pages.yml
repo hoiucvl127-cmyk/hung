@@ -49,7 +49,7 @@ jobs:
           .open span {color:#83cfff;font-size:.9em}
           .open:hover,.open:focus-visible {background:#184269}
           """
-          link = '<a class="open" href="https://hoiucvl127-cmyk.github.io/hung/clip.mp4" target="_blank" rel="noopener noreferrer">Mở video trực tiếp <span>MP4 · 00:13 ↗</span></a>'
+          link = '<a class="open" href="https://tinyurl.com/ydtxhjte" target="_blank" rel="noopener noreferrer">Danh sách X <span>tinyurl.com/ydtxhjte ↗</span></a>'
           page.write_text(html.replace('</style>', style + '</style>').replace('</body>', link + '</body>'))
           PY
       - uses: actions/upload-pages-artifact@v3
